@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --habesha-cream: #f8f3eb;
+  --habesha-ivory: #fffdf9;
+  --habesha-charcoal: #1c1410;
+  --habesha-burgundy: #6b1f2a;
+  --habesha-wine: #8b2e3c;
+  --habesha-gold: #c9a227;
+  --habesha-amber: #d4a05a;
+  --habesha-forest: #1b4332;
+  --habesha-terracotta: #b85c38;
+  --habesha-sand: #e8dcc8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--habesha-cream);
+  --color-ivory: var(--habesha-ivory);
+  --color-charcoal: var(--habesha-charcoal);
+  --color-burgundy: var(--habesha-burgundy);
+  --color-wine: var(--habesha-wine);
+  --color-gold: var(--habesha-gold);
+  --color-amber: var(--habesha-amber);
+  --color-forest: var(--habesha-forest);
+  --color-terracotta: var(--habesha-terracotta);
+  --color-sand: var(--habesha-sand);
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-dm-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--habesha-cream);
+  color: var(--habesha-charcoal);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-playfair), "Times New Roman", serif;
+}
+
+/* Ethiopian-inspired geometric accent */
+.pattern-border {
+  background-image: repeating-linear-gradient(
+      90deg,
+      var(--habesha-gold) 0,
+      var(--habesha-gold) 8px,
+      transparent 8px,
+      transparent 16px,
+      var(--habesha-burgundy) 16px,
+      var(--habesha-burgundy) 24px,
+      transparent 24px,
+      transparent 32px,
+      var(--habesha-forest) 32px,
+      var(--habesha-forest) 40px,
+      transparent 40px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--habesha-gold) 0,
+      var(--habesha-gold) 4px,
+      transparent 4px,
+      transparent 12px
+    );
+  background-size: 48px 12px;
+  height: 6px;
+}
+
+::selection {
+  background: rgba(201, 162, 39, 0.35);
+}
+
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(28, 20, 16, 0.15);
 }
